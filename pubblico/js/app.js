@@ -4,6 +4,9 @@ const slug = n => n.toLowerCase();
 const IMG = document.body.dataset.base + "img/";
 const mem = {get(k) { try { return JSON.parse(localStorage.getItem("oroscopop-" + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem("oroscopop-" + k, JSON.stringify(v)); } catch {} }};
 
+/* Statistiche anonime, se attive: mai dati di nascita */
+const conta = (nome, dati) => { try { window.umami?.track(nome, dati); } catch {} };
+
 /* Oroscopo: un segno alla volta */
 const schede = $$(".scheda"), tasti = $$(".segni a");
 function mostra(s, scorri) {
@@ -15,7 +18,7 @@ function mostra(s, scorri) {
 const fisso = document.body.dataset.segno, daIndirizzo = () => location.hash.slice(1);
 const primo = [daIndirizzo(), fisso, mem.get("segno"), document.body.dataset.apertura].find(s => s && schede.some(x => x.id === s));
 mostra(primo);
-if (!fisso) tasti.forEach(a => a.addEventListener("click", e => { e.preventDefault(); mem.set("segno", a.dataset.s); mostra(a.dataset.s, true); }));
+if (!fisso) tasti.forEach(a => a.addEventListener("click", e => { e.preventDefault(); mem.set("segno", a.dataset.s); conta("Segno letto", {segno: a.dataset.s}); mostra(a.dataset.s, true); }));
 addEventListener("hashchange", () => mostra(daIndirizzo(), true));
 
 /* Se la pagina non è di oggi, non dire "oggi" */
@@ -24,7 +27,7 @@ if (oggi > document.body.dataset.giorno) $("#nota-data").hidden = false;
 
 /* Copia negli appunti */
 async function copia(testo, b) {
-  const era = b.textContent;
+  const era = b.textContent; conta("Testo copiato");
   try { await navigator.clipboard.writeText(testo); b.textContent = "Copiato"; }
   catch { b.textContent = "Copia non riuscita"; }
   setTimeout(() => b.textContent = era, 1800);
@@ -60,7 +63,7 @@ function calcolaAffinita() {
   $("#consiglio").textContent = "Il consiglio: " + CONSIGLIO[r.d][0].toLowerCase() + CONSIGLIO[r.d].slice(1);
   $("#barre").innerHTML = r.voci.map(([v, n]) => `<div><span>${v}</span><i><b style="width:${n}%"></b></i><strong>${n}</strong></div>`).join("");
 }
-$("#form-affinita").addEventListener("submit", e => { e.preventDefault(); calcolaAffinita(); });
+$("#form-affinita").addEventListener("submit", e => { e.preventDefault(); calcolaAffinita(); conta("Affinità calcolata", {coppia: $("#segno-a").value + " e " + $("#segno-b").value}); });
 $("#segno-a").addEventListener("change", calcolaAffinita); $("#segno-b").addEventListener("change", calcolaAffinita);
 $("#copia-affinita").addEventListener("click", e => copia(`${$("#segno-a").value} e ${$("#segno-b").value}: ${$("#punti").textContent}/100. ${$("#verdetto").textContent}.\nCalcolato da Oroscopop, su Instagram @oroscopo.pop`, e.target));
 $$(".prova-affinita").forEach(b => b.addEventListener("click", () => { $("#segno-a").value = b.dataset.nome; calcolaAffinita(); $("#affinita").scrollIntoView({behavior: "smooth"}); }));
@@ -92,7 +95,7 @@ $("#form-asc").addEventListener("submit", async e => {
   if (t > Date.now()) return errore("Questa data è nel futuro. Controlla l'anno.");
   const g = ascendente(t, c[1], c[2]), a = NOMI[Math.floor(g / 30)], s = NOMI[Math.floor(sole(t) / 30)];
   const vicini = [-10, 10].map(m => NOMI[Math.floor(ascendente(t + m * 60000, c[1], c[2]) / 30)]).find(x => x !== a);
-  $("#nascita-citta").value = c[0];
+  $("#nascita-citta").value = c[0]; conta("Ascendente calcolato");
   $("#esito-asc").style.background = COLORI[a]; $("#esito-asc").style.color = TESTI[a];
   $("#asc-foto").src = IMG + slug(a) + ".webp"; $("#asc-foto").alt = a; $("#asc-foto").hidden = false;
   $("#asc-nome").textContent = "Ascendente " + a;
