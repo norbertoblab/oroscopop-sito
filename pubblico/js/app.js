@@ -70,8 +70,15 @@ calcolaAffinita();
 const ASC = {Ariete:"Entri in una stanza come se fossi già in ritardo. La prima impressione è energia pura.",Toro:"Trasmetti calma. Poi qualcuno tocca il tuo piatto e scopre l'altro lato.",Gemelli:"Attacchi discorso anche con il navigatore. E quello ti risponde.",Cancro:"Sembri a distanza di sicurezza, poi offri da mangiare a tutti.",Leone:"Non entri: appari. Le luci si accendono da sole.",Vergine:"Noti il quadro storto prima della persona che ti saluta.",Bilancia:"Metti tutti a loro agio, tranne chi ti chiede dove andare a cena.",Scorpione:"Parli poco, guardi molto. Gli altri confessano senza che tu chieda.",Sagittario:"Ti presenti con una battuta e un programma per il weekend.",Capricorno:"Sembri avere un piano. Di solito ce l'hai, con allegati.",Acquario:"Fai la domanda che nessuno si aspettava, e la serata svolta.",Pesci:"Hai l'aria di chi pensa ad altro. Spesso è vero, ed è un bel posto."};
 let citta = null;
 const semplice = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’`]/g, "'").trim().toLowerCase();
-const carica = () => citta ??= fetch(document.body.dataset.base + "js/citta.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(l => { const d = $("#elenco-citta"); l.forEach(c => { const o = document.createElement("option"); o.value = c[0]; d.append(o); }); return l; }).catch(e => { citta = null; throw e; });
-carica().catch(() => {});
+const carica = () => citta ??= fetch(document.body.dataset.base + "js/citta.json").then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { citta = null; throw e; });
+/* L'elenco è lungo: si carica quando serve e si suggeriscono solo i primi risultati */
+$("#nascita-citta").addEventListener("focus", () => carica().catch(() => {}));
+$("#nascita-citta").addEventListener("input", async e => {
+  const q = semplice(e.target.value); if (q.length < 2) return $("#elenco-citta").replaceChildren();
+  let l; try { l = await carica(); } catch { return; }
+  if (q !== semplice(e.target.value)) return;
+  $("#elenco-citta").replaceChildren(...l.filter(c => semplice(c[0]).startsWith(q)).sort((a, b) => a[0].length - b[0].length).slice(0, 12).map(c => { const o = document.createElement("option"); o.value = c[0]; return o; }));
+});
 const errore = t => { $("#errore-asc").textContent = t; $("#errore-asc").hidden = !t; };
 $("#form-asc").addEventListener("submit", async e => {
   e.preventDefault(); errore("");
@@ -79,9 +86,9 @@ $("#form-asc").addEventListener("submit", async e => {
   if (!data) return errore("Inserisci la data di nascita completa.");
   if (!ora) return errore("Serve l'ora di nascita: l'ascendente cambia circa ogni due ore. La trovi sull'estratto dell'atto di nascita.");
   let l; try { l = await carica(); } catch { return errore("L'elenco delle città non si è caricato. Ricarica la pagina e riprova."); }
-  const q = semplice(nome), c = q && (l.find(x => semplice(x[0]) === q) || l.find(x => semplice(x[0]).startsWith(q)));
-  if (!c) return errore(q ? "Non trovo questa città. Scegli dall'elenco la città grande più vicina: il risultato cambia pochissimo." : "Scegli la città di nascita.");
-  const t = istante(data, ora, c[3]);
+  const q = semplice(nome), c = q && (l.find(x => semplice(x[0]) === q) || (p => p.length === 1 ? p[0] : null)(l.filter(x => semplice(x[0]).startsWith(q))));
+  if (!c) return errore(q ? "Scegli la città dai suggerimenti. Se non c'è, usa quella più vicina: il risultato cambia pochissimo." : "Scegli la città di nascita.");
+  const t = istante(data, ora, c[3] || "Europe/Rome");
   if (t > Date.now()) return errore("Questa data è nel futuro. Controlla l'anno.");
   const g = ascendente(t, c[1], c[2]), a = NOMI[Math.floor(g / 30)], s = NOMI[Math.floor(sole(t) / 30)];
   const vicini = [-10, 10].map(m => NOMI[Math.floor(ascendente(t + m * 60000, c[1], c[2]) / 30)]).find(x => x !== a);
