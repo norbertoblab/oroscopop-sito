@@ -27,8 +27,12 @@ nav{display:flex;flex-wrap:wrap;gap:0 24px}nav a{display:flex;align-items:center
 .transito{margin-top:16px;color:var(--acc);font-size:16px}
 .azioni{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 @media(min-width:900px){.apertura{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}.sinistra{display:flex;flex-direction:column}.segni{flex:1}.titolo{padding-right:36px}}
-#banner{display:grid;place-items:center;margin-inline:auto;width:min(100%,970px);min-height:250px;border:2px dashed #2B1A1477;text-align:center;font-size:15px}
-@media(max-width:599px){#banner{width:300px}}
+#banner{margin-inline:auto;width:min(100%,970px)}
+.promo{display:grid;gap:18px;align-items:center;background:var(--rosa);color:#fff;text-decoration:none;padding:26px 22px 30px;text-align:center}
+.promo .adesivi{display:flex;justify-content:center}.promo .adesivi img{width:34%;transition:transform .2s}.promo .adesivi img:nth-child(2){width:42%;margin:0 -7%;position:relative;z-index:1}.promo:hover .adesivi img:nth-child(2){transform:scale(1.05)}
+.invito{display:grid;gap:12px;justify-items:center}.invito strong{font:600 clamp(28px,3.4vw,40px)/1.1 Lora,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.promo .bottone{background:#fff;border-color:#fff;color:#A80056;margin-top:4px}
+@media(min-width:700px){.promo{grid-template-columns:.95fr 1.05fr;gap:30px;min-height:250px;padding:20px 38px;text-align:left}.invito{justify-items:start}}
 .cielo{background:#3D5F9E;color:var(--crema)}.cielo ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px}.cielo li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #ffffff55}.cielo strong{font-weight:600;color:#CFE2FF}
 .coppia{background:#DE9AB0;color:#3F1226;--ink:#3F1226}
 .coppia .griglia,.asc .griglia{display:grid;gap:34px}
