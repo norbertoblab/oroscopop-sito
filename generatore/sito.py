@@ -6,6 +6,7 @@ import html, json, os, re, shutil, subprocess, sys
 from datetime import date
 from pathlib import Path
 QUI = Path(__file__).resolve().parent
+from segni_testi import FISSI, affinita
 TR = next(p for p in (QUI/"transiti.py", Path("/home/claude/oroscopop-quotidiano/scripts/transiti.py")) if p.exists())
 g, J, OUT = date.fromisoformat(sys.argv[1]), json.load(open(sys.argv[2], encoding="utf-8")), Path(sys.argv[3])
 DOM = sys.argv[sys.argv.index("--dominio")+1].rstrip("/") if "--dominio" in sys.argv else ""
@@ -24,6 +25,7 @@ FAQ = [("Come nasce l'oroscopo di Oroscopop?","Partiamo dalle posizioni reali di
 ("Come si calcola l'ascendente?","Servono data, ora e luogo di nascita. L'ascendente è il segno che sorgeva a est in quel momento e cambia circa ogni due ore, quindi l'ora conta molto. Il nostro calcolo tiene conto anche dell'ora legale in vigore in quell'anno."),
 ("Dove trovo la mia ora di nascita?","Sull'estratto per riassunto o sulla copia integrale dell'atto di nascita, che si chiede al Comune in cui è stata registrata la nascita."),
 ("Che differenza c'è tra segno e ascendente?","Il segno zodiacale dipende dalla posizione del Sole nel giorno in cui si nasce. L'ascendente dipende dall'ora e dal luogo. Per l'astrologia il primo racconta chi siamo, il secondo come ci vedono gli altri."),
+("Quali segni zodiacali vanno più d'accordo?","Per la tradizione, quelli dello stesso elemento: fuoco (Ariete, Leone, Sagittario), terra (Toro, Vergine, Capricorno), aria (Gemelli, Bilancia, Acquario) e acqua (Cancro, Scorpione, Pesci). Vanno bene anche fuoco con aria e terra con acqua."),
 ("Quanto è affidabile l'affinità di coppia?","Quanto un amico simpatico al terzo spritz. Il punteggio parte dalla distanza tra i due segni nello zodiaco e aggiunge un po' di gioco. Per le decisioni importanti, parlatevi.")]
 
 PIVA = ""  # se presente, compare nel piede di ogni pagina, come richiesto a chi ha partita IVA
@@ -45,10 +47,18 @@ def legale(nome, testo):
     return f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>{nome} | Oroscopop</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{nome} del sito Oroscopop."><link rel="icon" type="image/png" href="../img/icona.png"><link rel="stylesheet" href="../css/caratteri.css"><link rel="stylesheet" href="../css/sito.css"></head>
 <body><header><a href="../" aria-label="Oroscopop, pagina principale"><img src="../img/logo.webp" alt="Oroscopop" width="1600" height="542"></a><nav><a href="../">Torna all'oroscopo</a></nav></header><main class="fascia legale"><div class="dentro">{testo.replace("<h2","<h1",1).replace("</h2>","</h1>",1)}</div></main></body></html>'''
 
+def profilo(s):
+    il, del_, elem, qual, pian, car, amo = FISSI[s]; plur = il.startswith("i "); Il = il[0].upper() + il[1:]
+    voti = sorted(((affinita(s, x), x) for x in S), reverse=True)
+    righe = "".join(f'<li><a href="../{x.lower()}/"><img src="../img/{x.lower()}.webp" alt="" width="526" height="470" loading="lazy"><span>{s} e {x}</span><strong>{v}/100</strong></a></li>' for v, x in voti)
+    return f'''<section class="fascia profilo" id="profilo"><div class="dentro griglia"><div><h2>{Il}: carattere e amore</h2><p>{car}</p><p>{amo}</p>
+<dl><div><dt>Date</dt><dd>{S[s][0]}</dd></div><div><dt>Elemento</dt><dd>{elem}</dd></div><div><dt>Qualità</dt><dd>{qual}</dd></div><div><dt>Pianeta</dt><dd>{pian}</dd></div></dl></div>
+<div><h2>Con chi {"vanno" if plur else "va"} d'accordo {il}?</h2><p>La classifica delle affinità {del_} con i 12 segni. In cima c'è {FISSI[voti[0][1]][0]}, in fondo {FISSI[voti[-1][1]][0]}: ma le classifiche si ribaltano.</p><ol>{righe}</ol></div></div></section>'''
+
 def pagina(segno=None):
     b = "../" if segno else ""; url = f"{DOM}/{segno.lower()}/" if segno else f"{DOM}/"
-    tit = f"Oroscopo {segno} di oggi, {data} | Oroscopop" if segno else (f"Oroscopo di oggi, {data}: tutti i 12 segni | Oroscopop" if DOM else "Oroscopo di oggi | Oroscopop")
-    des = f"Oroscopo {segno} di oggi, {data} {g.year}: {J['segni'][segno][0]}" if segno else f"L'oroscopo di oggi, {data} {g.year}, per tutti i 12 segni: breve, ironico e basato sui transiti veri. Calcola l'ascendente e l'affinità di coppia, gratis."
+    tit = f"Oroscopo {segno} oggi, {data} | Oroscopop" if segno else (f"Oroscopo di oggi, {data}: i 12 segni | Oroscopop" if DOM else "Oroscopo di oggi | Oroscopop")
+    des = f"Oroscopo {segno} di oggi, {data} {g.year}: {J['segni'][segno][0]} E poi carattere e affinità {FISSI[segno][1]}." if segno else f"L'oroscopo di oggi, {data}, per i 12 segni: breve, divertente e con i transiti veri. Calcolo dell'ascendente e affinità di coppia, gratis."
     ld = [{"@type":"WebSite","name":"Oroscopop","inLanguage":"it",**({"url":DOM+"/"} if DOM else {})},{"@type":"WebPage","name":tit,"description":des,"inLanguage":"it","dateModified":g.isoformat()},
           {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}]
     if segno: ld.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Oroscopo di oggi","item":DOM+"/"},{"@type":"ListItem","position":2,"name":segno,"item":url}]})
@@ -64,8 +74,7 @@ def pagina(segno=None):
     canon = f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">' if DOM else ""
     return f'''<!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>{e(tit)}</title>
-<meta name="claude:search" content="Sito dell'oroscopo quotidiano Oroscopop. Si sceglie uno dei 12 segni illustrati e si legge un oroscopo breve e ironico, poi si calcolano l'ascendente e l'affinità di coppia con un punteggio su 100. Grafica pop a tinte piene. Detto anche sito di astrologia, zodiaco o landing page.">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(des)}">{canon}
+{META}<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(des)}">{canon}
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Oroscopop"><meta property="og:title" content="{e(tit)}"><meta property="og:description" content="{e(des)}"><meta property="og:image" content="{ass}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFF6E6"><link rel="icon" type="image/png" href="{b}img/icona.png"><link rel="apple-touch-icon" href="{b}img/icona.png">
 <link rel="stylesheet" href="{b}css/caratteri.css"><link rel="stylesheet" href="{b}css/sito.css">
@@ -78,11 +87,11 @@ def pagina(segno=None):
 <section class="apertura" id="oroscopo"><div class="sinistra"><div class="titolo"><h1>{"Oroscopo " + segno + " di oggi" if segno else "Oroscopo di oggi"}</h1><p>{e(estesa)} {g.year}. Scegli il tuo segno: due righe, transiti veri, zero giri di parole.</p><p id="nota-data" hidden>Stai leggendo l'edizione di {e(data)}: la nuova sta arrivando.</p></div>
 <ul class="segni">{tasti}</ul></div><div id="lettura">{schede}</div></section>
 <aside class="fascia" aria-label="Spazio pubblicitario"><div id="banner"><span>{"Questo spazio è libero:<br>la tua pubblicità può stare qui." if DOM else "Spazio per il banner<br>970 × 250 su computer, 300 × 250 su telefono"}</span></div></aside>
-<section class="fascia coppia" id="affinita"><div class="dentro griglia"><div><h2>Affinità di coppia</h2><p style="margin-top:16px">Due segni, un voto in centesimi e la prima lite già prevista. Serietà scientifica: nessuna.</p>
-<form id="form-affinita"><div class="due"><label for="segno-a">Il tuo segno<select id="segno-a">{scelte("Leone")}</select></label><label for="segno-b">L'altra metà<select id="segno-b">{scelte("Acquario")}</select></label></div><button class="bottone pieno" type="submit">Calcola l'affinità</button></form></div>
+{profilo(segno) if segno else ""}<section class="fascia coppia" id="affinita"><div class="dentro griglia"><div><h2>Affinità di coppia tra segni zodiacali</h2><p style="margin-top:16px">Quanto sono compatibili i vostri segni? Un voto in centesimi e la prima lite già prevista. Serietà scientifica: nessuna.</p>
+<form id="form-affinita"><div class="due"><label for="segno-a">Il tuo segno<select id="segno-a">{scelte(segno or "Leone")}</select></label><label for="segno-b">L'altra metà<select id="segno-b">{scelte("Leone" if segno == "Acquario" else "Acquario")}</select></label></div><button class="bottone pieno" type="submit">Calcola l'affinità</button></form></div>
 <div class="gara" aria-live="polite"><div class="facce"><div id="lato-a"><img id="foto-a" alt="" src="{b}img/leone.webp" width="526" height="470"></div><div id="lato-b"><img id="foto-b" alt="" src="{b}img/acquario.webp" width="526" height="470"></div><div class="voto"><span id="punti"></span><small>/100</small></div></div>
 <div class="esito"><h3 id="verdetto"></h3><p id="tipo"></p><div id="barre"></div><p id="porta"></p><p id="lite"></p><p id="consiglio"></p><button class="bottone" id="copia-affinita" type="button">Copia il risultato</button></div></div></div></section>
-<section class="fascia asc" id="ascendente"><div class="dentro griglia"><div><h2>Calcola il tuo ascendente</h2><p style="margin-top:16px">Il segno dice chi sei, l'ascendente come entri in una stanza. Bastano data, ora e città di nascita.</p>
+<section class="fascia asc" id="ascendente"><div class="dentro griglia"><div><h2>Calcola il tuo ascendente</h2><p style="margin-top:16px">Calcolo gratis e preciso: il segno dice chi sei, l'ascendente come entri in una stanza. Bastano data, ora e città di nascita.</p>
 <form id="form-asc" novalidate><div class="due"><label for="nascita-data">Data di nascita<input type="date" id="nascita-data" min="1900-01-01"></label><label for="nascita-ora">Ora di nascita<input type="time" id="nascita-ora"></label></div>
 <label for="nascita-citta">Città di nascita<input id="nascita-citta" list="elenco-citta" autocomplete="off" placeholder="Per esempio Bologna"></label><datalist id="elenco-citta"></datalist><p id="errore-asc" role="alert" hidden></p><button class="bottone pieno" type="submit">Calcola l'ascendente</button><p class="piccolo">I tuoi dati restano sul tuo dispositivo: il calcolo avviene qui, senza inviare né salvare nulla.</p></form></div>
 <div id="esito-asc" aria-live="polite"><img id="asc-foto" alt="" width="526" height="470" hidden><h3 id="asc-nome">Non sai l'ora esatta?</h3><p id="asc-testo">La trovi sull'estratto dell'atto di nascita. La memoria di mamma vale, ma con un margine di errore.</p><p id="asc-dati"></p><p id="asc-confine"></p></div></div></section>
@@ -97,6 +106,7 @@ def pagina(segno=None):
 <section id="cookie" role="dialog" aria-labelledby="t-ck" hidden><h2 id="t-ck">Cookie: scegli tu</h2><p>Quelli tecnici servono a far funzionare il sito. Statistiche e pubblicità partono solo se dici di sì.</p><fieldset><label><input type="checkbox" checked disabled>Tecnici, sempre attivi</label><label for="ck-stat"><input type="checkbox" id="ck-stat">Statistiche</label><label for="ck-ads"><input type="checkbox" id="ck-ads">Pubblicità</label></fieldset><div class="azioni"><button class="bottone" id="ck-no" type="button">Rifiuta</button><button class="bottone" id="ck-scelte" type="button">Salva le scelte</button><button class="bottone" id="ck-si" type="button">Accetta</button></div></section>
 <script src="{b}js/config.js"></script><script src="{b}js/astro.js"></script><script>const COLORI={json.dumps({s:v[1] for s,v in S.items()})},TESTI={json.dumps({s:v[3] for s,v in S.items()})};</script><script src="{b}js/app.js"></script>
 {HOT}</body></html>'''
+META = "" if DOM else '<meta name="claude:search" content="Sito dell\'oroscopo quotidiano Oroscopop, con ascendente e affinità di coppia.">\n'
 HOT = (QUI/"hot.html").read_text() if (QUI/"hot.html").exists() and not DOM else ""
 shutil.copytree(QUI/"base", OUT, dirs_exist_ok=True)
 (OUT/"index.html").write_text(pagina(), encoding="utf-8")
