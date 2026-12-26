@@ -1,0 +1,35 @@
+name: Edizione del giorno
+# Dopo mezzanotte (ora italiana) mette online i testi già approvati.
+# Più orari: ora solare, ora legale e tentativi di riserva.
+on:
+  schedule:
+    - cron: "7 22 * * *"
+    - cron: "7 23 * * *"
+    - cron: "37 2 * * *"
+    - cron: "37 4 * * *"
+  push:
+    branches: [main]
+    paths: ["testi/**", "generatore/**", "dominio.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: edizione
+jobs:
+  edizione:
+    runs-on: ubuntu-latest
+    env:
+      # Impostata dal titolare in Settings > Secrets and variables > Actions > Variables
+      CONTATTO_EMAIL: ${{ vars.CONTATTO_EMAIL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r generatore/requisiti.txt
+      - run: python generatore/pubblica.py
+      - name: Salva se è cambiato qualcosa
+        run: |
+          git config user.name "Oroscopop"
+          git config user.email "actions@github.com"
+          git add -A pubblico
+          git diff --cached --quiet || (git commit -m "Edizione $(TZ=Europe/Rome date +%F)" && git pull --rebase && git push)
