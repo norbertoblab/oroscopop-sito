@@ -48,7 +48,7 @@ COOKIE = '''<h2 id="t-cookie">Informativa cookie</h2><p>Questo sito usa solo str
 <h3>Cosa salviamo sul tuo dispositivo</h3><p><b>oroscopop-segno</b>: il segno che hai scelto, per mostrartelo subito alla prossima visita. <b>oroscopop-consenso</b>: la tua scelta sui cookie, se la esprimi. Restano nella memoria del browser finché non li cancelli.</p>
 <h3>Se qualcosa cambia</h3><p>Banner pubblicitari o statistiche che usano cookie partiranno solo dopo il tuo consenso, e qui troverai fornitori, finalità e durata. Puoi cambiare idea in ogni momento da «Preferenze cookie», in fondo alla pagina principale.</p>'''
 def legale(nome, testo):
-    return f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>{nome} | Oroscopop</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{nome} del sito Oroscopop."><link rel="icon" type="image/png" href="../img/icona.png"><link rel="stylesheet" href="../css/caratteri.css"><link rel="stylesheet" href="../css/sito.css"></head>
+    return f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>{nome} | Oroscopop</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{nome} del sito Oroscopop."><link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="../img/icona.png?v=2"><link rel="apple-touch-icon" href="../img/icona-telefono.png"><link rel="stylesheet" href="../css/caratteri.css"><link rel="stylesheet" href="../css/sito.css"></head>
 <body><header><a href="../" aria-label="Oroscopop, pagina principale"><img src="../img/logo.webp" alt="Oroscopop" width="1600" height="542"></a><nav><a href="../">Torna all'oroscopo</a></nav></header><main class="fascia legale"><div class="dentro">{testo.replace("<h2","<h1",1).replace("</h2>","</h1>",1)}</div></main></body></html>'''
 
 def profilo(s):
@@ -80,7 +80,7 @@ def pagina(segno=None):
 <html lang="it"><head><meta charset="utf-8"><title>{e(tit)}</title>
 {META}<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{e(des)}">{canon}
 <meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Oroscopop"><meta property="og:title" content="{e(tit)}"><meta property="og:description" content="{e(des)}"><meta property="og:image" content="{ass}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFF6E6"><link rel="icon" type="image/png" href="{b}img/icona.png"><link rel="apple-touch-icon" href="{b}img/icona.png">
+<meta name="theme-color" content="#FFF6E6"><link rel="icon" href="{b}favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="{b}img/icona.png?v=2"><link rel="apple-touch-icon" href="{b}img/icona-telefono.png">
 <link rel="stylesheet" href="{b}css/caratteri.css"><link rel="stylesheet" href="{b}css/sito.css">
 <script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@graph":ld},ensure_ascii=False).replace("<","\\u003c")}</script></head>
 <body data-base="{b}" data-giorno="{g.isoformat()}" data-data="{e(data)}" data-apertura="{luna.lower()}"{f' data-segno="{segno.lower()}"' if segno else ""}>
