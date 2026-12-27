@@ -28,11 +28,14 @@ jobs:
           for s in d["segni"]: d["segni"][s]=["OLD EDITION","OLD"]
           json.dump(d,open(p,"w"))
           P
-          ./gradlew --no-daemon :app:assembleDebug
+          mkdir -p ../fuori && cp app/build/outputs/apk/release/*.apk ../fuori/app-non-firmata.apk
+          ./gradlew --no-daemon :app:assembleRelease
+          BT=$(ls -d $ANDROID_HOME/build-tools/36* | sort -V | tail -1)
+          keytool -genkeypair -keystore /tmp/prova.jks -storepass provaprova -alias prova -keyalg RSA -validity 30 -dname CN=prova
+          $BT/zipalign -p -f 4 app/build/outputs/apk/release/*.apk /tmp/prova.apk && $BT/apksigner sign --ks /tmp/prova.jks --ks-pass pass:provaprova /tmp/prova.apk
       - name: Raccolta
         run: |
           mkdir -p fuori && cp android/app/build/outputs/bundle/release/*.aab fuori/app.aab
-          cp android/app/build/outputs/apk/release/*.apk fuori/app-non-firmata.apk
           BT=$(ls -d $ANDROID_HOME/build-tools/36* | sort -V | tail -1)
           cp $BT/lib/apksigner.jar fuori/
           $BT/zipalign -p -f 4 fuori/app-non-firmata.apk fuori/app-allineata.apk && rm fuori/app-non-firmata.apk

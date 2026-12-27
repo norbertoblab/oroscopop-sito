@@ -3,7 +3,7 @@
 F=fuori; S() { adb exec-out screencap -p > $F/tel-$1.png; }
 adb shell settings put global window_animation_scale 0
 adb shell setprop persist.sys.timezone Europe/Rome
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r /tmp/prova.apk
 adb logcat -c
 adb shell am start -W -n it.loroscopop.app/.MainActivity | tee $F/avvio.txt
 sleep 12; S 1
