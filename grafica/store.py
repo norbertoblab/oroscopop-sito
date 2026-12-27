@@ -2,7 +2,7 @@
 import subprocess,time,base64,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-LG=sys.argv[1]; OUT=Path("consegna/immagini-"+("italiano" if LG=="it" else "inglese")); OUT.mkdir(parents=True,exist_ok=True); srv=subprocess.Popen(["python3","-m","http.server","8124","-d","www"],stderr=subprocess.DEVNULL,stdout=subprocess.DEVNULL); time.sleep(1)
+LG="en"; OUT=Path("consegna/immagini"); OUT.mkdir(parents=True,exist_ok=True); srv=subprocess.Popen(["python3","-m","http.server","8124","-d","www"],stderr=subprocess.DEVNULL,stdout=subprocess.DEVNULL); time.sleep(1)
 u=lambda f:"data:image/"+("webp" if str(f).endswith("webp") else "png")+";base64,"+base64.b64encode(Path(f).read_bytes()).decode()
 CSS=Path("www/css/caratteri.css").read_text()
 with sync_playwright() as p:

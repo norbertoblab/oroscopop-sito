@@ -9,7 +9,7 @@ const crea = (t, p = {}, ...f) => { const n = Object.assign(document.createEleme
 // "oggi" è sempre quello italiano, come le edizioni
 const oggiIT = () => new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Rome"}).format(new Date());
 
-let lg = mem.get("lingua"); if (!LINGUE[lg]) lg = /^it\b/i.test(navigator.language || "it") ? "it" : "en";
+let lg = "en";
 let L = LINGUE[lg], T = L.t;
 let qui = "oggi", ed = null, mio = mem.get("segno"), aperto = mio;
 if (!SEGNI[mio]) mio = aperto = null;
@@ -141,21 +141,20 @@ $("#promemoria").addEventListener("click", async () => {
 $("#ora-promemoria").addEventListener("change", async e => { if (!e.target.value) return; prom.ora = e.target.value; mem.set("promemoria", prom); try { await programma(); avvisa(T.pOk(prom.ora)); } catch { nota(T.pOraErr); } });
 
 /* Lingua */
-async function usa(l, salva) {
-  lg = l; L = LINGUE[l]; T = L.t; if (salva) mem.set("lingua", l);
+async function usa(l) {
+  lg = l; L = LINGUE[l]; T = L.t;
   document.documentElement.lang = l; $$("[data-t]").forEach(n => n.textContent = T[n.dataset.t]); campo.placeholder = T.esempio; $("#link-privacy").href = L.privacy;
   for (const s of ["#segno-a", "#segno-b", "#mio-segno"]) { const v = $(s).value; $(s).replaceChildren(...NOMI.map(n => new Option(L.S(n), n))); if (v) $(s).value = v; }
-  griglia("#tutti", apri); griglia("#scelta-iniziale", s => { $("#benvenuto").hidden = true; scegliMio(s); vista("oggi"); });
+  griglia("#tutti", apri); griglia("#scelta-iniziale", s => { blocca(false); scegliMio(s); vista("oggi"); });
   $("#esito-asc").hidden = true; errore(""); nota("");
   const base = await fetch(`js/edizione-${l}.json`).then(r => r.json()).catch(() => null); if (l !== lg) return;
   ed = [mem.get("edizione-" + l), base].filter(valida).sort((a, b) => b.giorno.localeCompare(a.giorno))[0] || null;
   fallito = false; affinitaOra(); disegna(); aggiorna();
 }
-$("#lingua").replaceChildren(...Object.entries(LINGUE).map(([k, v]) => new Option(v.nome, k))); $("#lingua").value = lg;
-$("#lingua").addEventListener("change", async e => { await usa(e.target.value, true); if (prom.attivo && N && NATIVA) programma().catch(() => {}); });
 
 /* Avvio */
-$("#benvenuto").hidden = !!mio;
+const blocca = si => { $("#benvenuto").hidden = !si; $("#barra").inert = si; $$(".vista").forEach(v => v.inert = si); };
+blocca(!mio);
 for (const s of ["#segno-a", "#segno-b", "#mio-segno"]) $(s).replaceChildren(...NOMI.map(n => new Option(n, n)));
 $("#segno-a").value = mio || "Leone"; $("#segno-b").value = NOMI[(NOMI.indexOf(mio || "Leone") + 4) % 12]; if (mio) $("#mio-segno").value = mio;
 ["#segno-a", "#segno-b"].forEach(s => $(s).addEventListener("change", affinitaOra)); $("#mio-segno").addEventListener("change", e => { scegliMio(e.target.value); avvisa(T.salvato); });
