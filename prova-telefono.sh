@@ -2,6 +2,8 @@
 # Installa l'app sul telefono virtuale, la apre e fotografa le schermate
 F=fuori; S() { adb exec-out screencap -p > $F/tel-$1.png; }
 adb shell settings put global window_animation_scale 0
+adb shell settings put global hide_error_dialogs 1
+sleep 25
 adb shell setprop persist.sys.timezone Europe/Rome
 adb install -r /tmp/prova.apk
 adb logcat -c

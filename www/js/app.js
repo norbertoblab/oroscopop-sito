@@ -32,12 +32,12 @@ async function scarica() {
   if (NATIVA && P.CapacitorHttp) { const r = await P.CapacitorHttp.get({url, connectTimeout: 12000, readTimeout: 12000}); if (r.status !== 200) throw 0; return typeof r.data === "string" ? JSON.parse(r.data) : r.data; }
   const r = await fetch(url, {cache: "no-store"}); if (!r.ok) throw 0; return r.json();
 }
-let inCorso = false, fallito = false;
+let inCorso = false, fallito = false, prove = 0, tRiprova;
 async function aggiorna(forza) {
   if (inCorso || (!forza && ed?.giorno === oggiIT())) return;
   inCorso = true; const mia = lg;
-  try { const d = await scarica(); if (mia !== lg) throw 0; if (!valida(d)) throw 0; fallito = false; if (!ed || d.giorno >= ed.giorno) { ed = d; mem.set("edizione-" + lg, d); } }
-  catch (e) { fallito = true; console.warn("edition: " + (e?.message || e?.code || JSON.stringify(e))); }
+  try { const d = await scarica(); if (mia !== lg) throw 0; if (!valida(d)) throw 0; fallito = false; prove = 0; console.info("edition ok: " + d.giorno); if (!ed || d.giorno >= ed.giorno) { ed = d; mem.set("edizione-" + lg, d); } }
+  catch (e) { fallito = true; console.warn("edition failed: " + (e?.message || e?.code || JSON.stringify(e))); clearTimeout(tRiprova); if (prove < 4) tRiprova = setTimeout(() => aggiorna(), [2000, 5000, 15000, 40000][prove++]); }
   inCorso = false; disegna(); if (mia !== lg) aggiorna(true);
 }
 
@@ -162,5 +162,6 @@ mostraProm(); vista("oggi"); usa(lg);
 P.App?.addListener?.("backButton", () => { if (qui !== "oggi") vista("oggi"); else if (mio && aperto !== mio) apri(mio); else P.App.exitApp(); });
 if (NATIVA) P.App?.getInfo?.().then(i => $("#versione").textContent = i.version).catch(() => {});
 P.LocalNotifications?.addListener?.("localNotificationActionPerformed", () => { vista("oggi"); if (mio) apri(mio); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { disegna(); aggiorna(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { prove = 0; disegna(); aggiorna(); } });
+addEventListener("online", () => { prove = 0; aggiorna(); });
 })();
