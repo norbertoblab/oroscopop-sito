@@ -1,0 +1,80 @@
+12-27 10:31:04.778  3207  3207 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+12-27 10:31:04.779  3207  3207 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-27 10:31:04.780  3207  3207 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 112289098, pluginId: LocalNotifications, methodName: schedule
+12-27 10:31:04.780  3207  3207 V Capacitor: callback: 112289098, pluginId: LocalNotifications, methodName: schedule, methodData: {"notifications":[{"id":1,"channelId":"oroscopo","title":"The stars have been talking","body":"Today's horoscope is ready. See what they said about your sign.","isExactNotification":false,"schedule":{"on":{"hour":8,"minute":0}},"smallIcon":"ic_notifica","iconColor":"#D6006E"}]}
+12-27 10:31:04.967  3207  3296 D Capacitor/LN: notification 1 will next fire at 2026/12/28 08:00:04
+12-27 10:31:04.969  3207  3207 I Capacitor/Console: File:  - Line 323 - Msg: {"notifications":[{"id":1}]}
+12-27 10:31:10.024  3207  3207 V Capacitor/AppPlugin: Notifying listeners for event backButton
+12-27 10:31:10.026  3207  3207 I Capacitor/Console: File:  - Line 323 - Msg: {"canGoBack":false}
+12-27 10:31:10.029  3207  3207 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-27 10:31:10.029  3207  3207 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 112289099, pluginId: SystemBars, methodName: setStyle
+12-27 10:31:10.029  3207  3207 V Capacitor: callback: 112289099, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT","bar":"StatusBar"}
+12-27 10:31:10.032  3207  3207 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+12-27 10:31:14.804  4488  4488 D Capacitor/LN: notification 1 will next fire at 2026/12/28 08:00:14
+12-27 10:31:15.572  4488  4520 E chromium: [1227/103115.571360:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-27 10:31:15.756  4488  4488 D Capacitor: Starting BridgeActivity
+12-27 10:31:15.767  4488  4488 D Capacitor: Registering plugin instance: CapacitorCookies
+12-27 10:31:15.768  4488  4488 D Capacitor: Registering plugin instance: WebView
+12-27 10:31:15.768  4488  4488 D Capacitor: Registering plugin instance: CapacitorHttp
+12-27 10:31:15.768  4488  4488 D Capacitor: Registering plugin instance: SystemBars
+12-27 10:31:15.768  4488  4488 D Capacitor: Registering plugin instance: App
+12-27 10:31:15.769  4488  4488 D Capacitor: Registering plugin instance: LocalNotifications
+12-27 10:31:15.774  4488  4488 D Capacitor: Registering plugin instance: Share
+12-27 10:31:15.786  4488  4488 W Capacitor: Unable to read file at path public/plugins
+12-27 10:31:15.788  4488  4488 D Capacitor: Loading app at https://localhost
+12-27 10:31:15.809  4488  4488 D Capacitor: App started
+12-27 10:31:15.815  4488  4488 D Capacitor/AppPlugin: Firing change: true
+12-27 10:31:15.815  4488  4488 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+12-27 10:31:15.815  4488  4488 D Capacitor/AppPlugin: No listeners found for event appStateChange
+12-27 10:31:15.816  4488  4488 D Capacitor: App resumed
+12-27 10:31:15.858  4488  4545 D Capacitor: Handling local request: https://localhost/
+12-27 10:31:15.916  4488  4488 D Capacitor/LN: notification 1 will next fire at 2026/12/28 08:00:15
+12-27 10:31:16.680  4488  4488 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-27 10:31:16.681  4488  4488 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-27 10:31:16.681  4488  4488 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-27 10:31:16.706  4488  4528 D Capacitor: Handling local request: https://localhost/css/caratteri.css
+12-27 10:31:16.708  4488  4529 D Capacitor: Handling local request: https://localhost/css/app.css
+12-27 10:31:16.719  4488  4537 D Capacitor: Handling local request: https://localhost/img/logo.webp
+12-27 10:31:16.719  4488  4540 D Capacitor: Handling local request: https://localhost/js/astro.js
+12-27 10:31:16.739  4488  4528 D Capacitor: Handling local request: https://localhost/js/segni.js
+12-27 10:31:16.742  4488  4528 D Capacitor: Handling local request: https://localhost/js/testi.js
+12-27 10:31:16.749  4488  4528 D Capacitor: Handling local request: https://localhost/js/inglese.js
+12-27 10:31:16.760  4488  4528 D Capacitor: Handling local request: https://localhost/js/lingua.js
+12-27 10:31:16.772  4488  4528 D Capacitor: Handling local request: https://localhost/js/nativo.js
+12-27 10:31:16.790  4488  4529 D Capacitor: Handling local request: https://localhost/js/app.js
+12-27 10:31:16.822  4488  4528 D Capacitor: Handling local request: https://localhost/js/edizione-en.json
+12-27 10:31:16.832  4488  4488 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-27 10:31:16.834  4488  4488 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 36236503, pluginId: SystemBars, methodName: setStyle
+12-27 10:31:16.835  4488  4488 V Capacitor: callback: 36236503, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT","bar":"StatusBar"}
+12-27 10:31:16.841  4488  4545 D Capacitor: Handling local request: https://localhost/img/ariete.webp
+12-27 10:31:16.841  4488  4545 D Capacitor: Handling local request: https://localhost/img/toro.webp
+12-27 10:31:16.842  4488  4545 D Capacitor: Handling local request: https://localhost/img/gemelli.webp
+12-27 10:31:16.844  4488  4537 D Capacitor: Handling local request: https://localhost/img/cancro.webp
+12-27 10:31:16.844  4488  4545 D Capacitor: Handling local request: https://localhost/img/leone.webp
+12-27 10:31:16.845  4488  4528 D Capacitor: Handling local request: https://localhost/img/vergine.webp
+12-27 10:31:16.846  4488  4540 D Capacitor: Handling local request: https://localhost/img/bilancia.webp
+12-27 10:31:16.847  4488  4540 D Capacitor: Handling local request: https://localhost/img/acquario.webp
+12-27 10:31:16.848  4488  4540 D Capacitor: Handling local request: https://localhost/img/pesci.webp
+12-27 10:31:16.855  4488  4545 D Capacitor: Handling local request: https://localhost/img/scorpione.webp
+12-27 10:31:16.855  4488  4537 D Capacitor: Handling local request: https://localhost/img/sagittario.webp
+12-27 10:31:16.855  4488  4528 D Capacitor: Handling local request: https://localhost/img/capricorno.webp
+12-27 10:31:16.861  4488  4488 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-27 10:31:16.863  4488  4488 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-27 10:31:16.863  4488  4488 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-27 10:31:16.864  4488  4488 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 36236504, pluginId: App, methodName: addListener
+12-27 10:31:16.865  4488  4488 V Capacitor: callback: 36236504, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-27 10:31:16.876  4488  4488 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 36236505, pluginId: App, methodName: getInfo
+12-27 10:31:16.877  4488  4488 V Capacitor: callback: 36236505, pluginId: App, methodName: getInfo, methodData: {}
+12-27 10:31:16.877  4488  4488 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 36236506, pluginId: LocalNotifications, methodName: addListener
+12-27 10:31:16.877  4488  4488 V Capacitor: callback: 36236506, pluginId: LocalNotifications, methodName: addListener, methodData: {"eventName":"localNotificationActionPerformed"}
+12-27 10:31:17.853  4488  4488 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+12-27 10:31:17.854  4488  4488 I Capacitor/Console: File:  - Line 323 - Msg: {"name":"Oroscopop","id":"it.loroscopop.app","build":"1","version":"1.0.0"}
+12-27 10:31:17.862  4488  4488 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-27 10:31:17.884  4488  4488 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(179)] Invalid first_paint (unset) for first_image_paint 1.547 s
+12-27 10:31:17.888  4488  4528 D Capacitor: Handling local request: https://localhost/favicon.ico
+12-27 10:31:17.981  4488  4488 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 36236507, pluginId: SystemBars, methodName: setStyle
+12-27 10:31:17.983  4488  4488 V Capacitor: callback: 36236507, pluginId: SystemBars, methodName: setStyle, methodData: {"style":"LIGHT","bar":"StatusBar"}
+12-27 10:31:17.984  4488  4488 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(179)] Invalid first_paint 1.85 s for first_image_paint 1.547 s
+12-27 10:31:18.317  4488  4488 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(179)] Invalid first_paint 1.85 s for first_image_paint 1.547 s
+12-27 10:31:18.360  4488  4488 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+12-27 10:31:18.483  4488  4488 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(179)] Invalid first_paint 1.85 s for first_image_paint 1.547 s

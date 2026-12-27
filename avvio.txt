@@ -1,0 +1,14 @@
+Starting: Intent { cmp=it.loroscopop.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: it.loroscopop.app/.MainActivity
+TotalTime: 3888
+WaitTime: 3956
+Complete
+tocco Leo: 540 1181
+tocco Match: 408 2250
+tocco Rising: 674 2250
+tocco Settings: 939 2250
+tocco Daily reminder: 951 727
+tocco Allow: 540 1312
+tocco Leo: 540 1181

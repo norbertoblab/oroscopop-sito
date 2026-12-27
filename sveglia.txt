@@ -1,0 +1,14 @@
+      idle-options=Bundle[{android.pendingIntent.backgroundActivityAllowed=2, android:broadcast.temporaryAppAllowlistReasonCode=302, android:broadcast.temporaryAppAllowlistDuration=10000, android:broadcast.temporaryAppAllowlistReason=, android:broadcast.temporaryAppAllowlistType=0, android:broadcast.flags=8}]
+    RTC_WAKEUP #35: Alarm{bcd4c5e type 0 origWhen 1798444804000 whenElapsed 77469785 it.loroscopop.app}
+      tag=*walarm*:it.loroscopop.app/com.capacitorjs.plugins.localnotifications.TimedNotificationPublisher
+      type=RTC_WAKEUP origWhen=2026-12-28 08:00:04.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+      policyWhenElapsed: requester=+21h28m54s66ms app_standby=-4s971ms device_idle=-- battery_saver=-4s971ms
+      whenElapsed=+21h28m54s66ms maxWhenElapsed=+22h28m54s66ms
+      operation=PendingIntent{262583f: PendingIntentRecord{a7cf50c it.loroscopop.app broadcastIntent}}
+    ELAPSED #36: Alarm{d262e55 type 3 origWhen 86400000 whenElapsed 86400000 com.google.android.gms}
+      tag=*alarm*:com.google.android.gms/.analytics.internal.PlayLogReportingService
+      type=ELAPSED origWhen=+23h57m44s281ms window=+18h0m0s0ms repeatInterval=86400000 count=0 flags=0x0
+      policyWhenElapsed: requester=+23h57m44s281ms app_standby=-9s888ms device_idle=-- battery_saver=-50s142ms
+      whenElapsed=+23h57m44s281ms maxWhenElapsed=+1d17h57m44s281ms
+      operation=PendingIntent{61dd06a: PendingIntentRecord{c2e395b com.google.android.gms/com.google.android.gms.analytics startService}}
+Sun Dec 27 10:31:09 UTC 2026
