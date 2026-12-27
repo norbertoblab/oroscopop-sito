@@ -20,7 +20,7 @@ cielo = re.findall(r"^(\w+): (\w+) ([\d.]+)°( retrogrado)?$", u, re.M); assert 
 estesa = re.search(r"DATA PER LE GRAFICHE: (.+)", u)[1]; assert estesa == J["data"], f"La data nei testi ({J['data']}) non corrisponde a {estesa}"
 assert all(s in J["segni"] for s in S)
 data = estesa[0].lower() + estesa[1:]; luna = next(c[1] for c in cielo if c[0] == "Luna")
-FAQ = [("Come nasce l'oroscopo di Oroscopop?","Partiamo dalle posizioni reali di Sole, Luna e pianeti, calcolate per ogni giorno. Da lì nascono i testi dei 12 segni: li scrive un'intelligenza artificiale con il nostro tono, e li approva una persona prima che escano."),
+FAQ = [("Come nasce l'oroscopo di Oroscopop?","Partiamo dalle posizioni reali di Sole, Luna e pianeti, calcolate per ogni giorno. Da lì nascono i testi dei 12 segni: li scrive un'intelligenza artificiale con il nostro tono, e prima di uscire passano una serie di controlli automatici su transiti, date e linguaggio."),
 ("A che ora esce l'oroscopo del giorno?","Su Instagram, @oroscopo.pop, esce alle 7:00 dal lunedì al venerdì e alle 9:00 nel weekend e nei festivi."),
 ("Come si calcola l'ascendente?","Servono data, ora e luogo di nascita. L'ascendente è il segno che sorgeva a est in quel momento e cambia circa ogni due ore, quindi l'ora conta molto. Il nostro calcolo tiene conto anche dell'ora legale in vigore in quell'anno."),
 ("Dove trovo la mia ora di nascita?","Sull'estratto per riassunto o sulla copia integrale dell'atto di nascita, che si chiede al Comune in cui è stata registrata la nascita."),
@@ -36,11 +36,12 @@ STAT = (QUI/"statistiche.txt").read_text().strip() if (QUI/"statistiche.txt").ex
 assert not STAT or re.fullmatch(r"[0-9a-f-]{36}", STAT), "statistiche.txt deve contenere solo il codice del sito"
 SCRIPT_STAT = f'<script defer src="https://cloud.umami.is/script.js" data-website-id="{STAT}" data-domains="loroscopop.it,www.loroscopop.it,loroscopop-sito-ua9ix.ondigitalocean.app" data-do-not-track="true" data-exclude-search="true"></script>' if STAT and DOM else ""
 P_STAT = "<h3>Statistiche anonime</h3><p>Contiamo le visite con Umami, senza cookie e senza riconoscerti tra un sito e l'altro. Il servizio elabora pagina vista, sito di provenienza, tipo di dispositivo e browser, Paese e segno scelto; l'indirizzo IP serve solo al momento della visita e non viene conservato. I dati di nascita non sono mai inclusi. La base giuridica è il legittimo interesse a capire quali pagine funzionano. Se nel browser hai attivato «Non tracciare», non contiamo la tua visita.</p>" if STAT else ""
-PRIVACY = f'''<h2 id="t-privacy">Privacy</h2><p>Informativa ai sensi dell'articolo 13 del Regolamento (UE) 2016/679 (GDPR). Aggiornata al 26 dicembre 2026.</p>
+PRIVACY = f'''<h2 id="t-privacy">Privacy</h2><p>Informativa ai sensi dell'articolo 13 del Regolamento (UE) 2016/679 (GDPR). Vale per il sito loroscopop.it e per l'app Oroscopop. Aggiornata al 27 dicembre 2026.</p>
 <h3>Chi tratta i dati</h3><p>Titolare del trattamento: {TITOLARE}. Email: <a href="mailto:{MAIL}">{MAIL}</a></p>
 <h3>Dati di nascita</h3><p>Data, ora e città inserite per calcolare l'ascendente sono elaborate solo nel tuo browser. Non ci arrivano e non vengono conservate.</p>
 <h3>Dati tecnici</h3><p>Per mostrarti le pagine e proteggere il sito, il fornitore di hosting tratta dati tecnici come indirizzo IP, data e ora della richiesta e tipo di browser. La base giuridica è il legittimo interesse a far funzionare il sito in sicurezza. Non li usiamo per identificarti o profilarti.</p>
 {P_STAT}<h3>Chi li riceve e dove</h3><p>Il sito è ospitato da DigitalOcean, che può trattare i dati tecnici anche fuori dall'Unione europea con le garanzie previste dal GDPR. Li conserva per il tempo necessario alla sicurezza e al funzionamento del servizio, secondo le proprie regole.</p>
+<h3>App Oroscopop per Android</h3><p>L'app non richiede registrazione, non contiene pubblicità né statistiche e non raccoglie dati personali. Il segno scelto, l'orario del promemoria e l'ultima edizione letta restano sul tuo telefono: si cancellano svuotando i dati dell'app o disinstallandola. I dati di nascita per l'ascendente sono elaborati sul telefono e non vengono né inviati né salvati. Per scaricare l'oroscopo del giorno l'app si collega a loroscopop.it: il fornitore di hosting tratta i dati tecnici descritti sopra. Le notifiche partono solo se le attivi e sono create dal telefono stesso.</p>
 <h3>Se ci scrivi</h3><p>Usiamo il tuo indirizzo e il contenuto del messaggio solo per risponderti, e li cancelliamo quando non servono più.</p>
 <h3>Link a Instagram</h3><p>Se apri il nostro profilo Instagram valgono le regole sulla privacy di Meta.</p>
 <h3>I tuoi diritti</h3><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione e opposizione scrivendo all'indirizzo qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>'''
@@ -103,7 +104,7 @@ def pagina(segno=None):
 <section class="fascia domande" id="domande"><div class="dentro griglia"><h2>Domande frequenti</h2><div>{"".join(f"<details{' open' if i == 0 else ''}><summary>{e(q)}</summary><p>{e(a)}</p></details>" for i,(q,a) in enumerate(FAQ))}</div></div></section>
 <section class="fascia segui"><div class="dentro"><div><h2>L'oroscopo ti segue</h2><p>I 12 segni ogni mattina su Instagram, pronti da mandare a chi se lo merita.</p></div><a class="bottone pieno" href="https://www.instagram.com/oroscopo.pop/" rel="noopener" data-umami-event="Instagram dal fondo pagina">Segui @oroscopo.pop</a></div></section>
 </main>
-<footer class="fascia"><div class="dentro"><img src="{b}img/logo.webp" alt="Oroscopop" width="1600" height="542" loading="lazy"><p>Oroscopop è intrattenimento: non sostituisce il parere di medici, avvocati o consulenti. I testi sono scritti con l'intelligenza artificiale e approvati da una persona.</p>
+<footer class="fascia"><div class="dentro"><img src="{b}img/logo.webp" alt="Oroscopop" width="1600" height="542" loading="lazy"><p>Oroscopop è intrattenimento: non sostituisce il parere di medici, avvocati o consulenti. I testi sono scritti con l'intelligenza artificiale.</p>
 <div class="link">{leg}<button type="button" data-apri="cookie">Preferenze cookie</button><a href="https://www.instagram.com/oroscopo.pop/" rel="noopener">Instagram</a></div><p>© {g.year} Oroscopop, {TITOLARE}{", P.IVA " + PIVA if PIVA else ""}. Contatti: {MAIL}. Elenco delle città: GeoNames, licenza CC BY 4.0.</p></div></footer>
 <dialog id="privacy" aria-labelledby="t-privacy"><div>{PRIVACY}<button class="bottone" type="button" data-chiudi>Chiudi</button></div></dialog>
 <dialog id="cookie-info" aria-labelledby="t-cookie"><div>{COOKIE}<button class="bottone" type="button" data-chiudi>Chiudi</button></div></dialog>
@@ -114,6 +115,8 @@ META = "" if DOM else '<meta name="claude:search" content="Sito dell\'oroscopo q
 HOT = (QUI/"hot.html").read_text() if (QUI/"hot.html").exists() and not DOM else ""
 shutil.copytree(QUI/"base", OUT, dirs_exist_ok=True)
 (OUT/"index.html").write_text(pagina(), encoding="utf-8")
+(OUT/"dati").mkdir(exist_ok=True)  # letto dall'app Android
+(OUT/"dati"/"oggi.json").write_text(json.dumps({"giorno":g.isoformat(),"data":estesa,"segni":{s:J["segni"][s] for s in S},"cielo":[[p,s,int(float(x)),bool(r)] for p,s,x,r in cielo]},ensure_ascii=False),encoding="utf-8")
 if DOM:
     for s in S: (OUT/s.lower()).mkdir(exist_ok=True); (OUT/s.lower()/"index.html").write_text(pagina(s), encoding="utf-8")
     for n, d, t in (("Privacy","privacy",PRIVACY),("Informativa cookie","cookie",COOKIE)): (OUT/d).mkdir(exist_ok=True); (OUT/d/"index.html").write_text(legale(n, t), encoding="utf-8")
