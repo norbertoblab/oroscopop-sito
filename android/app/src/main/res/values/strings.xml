@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Oroscopop</string>
+    <string name="title_activity_main">Oroscopop</string>
+    <string name="package_name">it.loroscopop.app</string>
+    <string name="custom_url_scheme">it.loroscopop.app</string>
+</resources>

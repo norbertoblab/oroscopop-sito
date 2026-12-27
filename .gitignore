@@ -1,0 +1,8 @@
+node_modules/
+__pycache__/
+*.jks
+*.keystore
+*.p12
+*.pem
+grafica/prova-*.png
+consegna/
