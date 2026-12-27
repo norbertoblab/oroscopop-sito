@@ -20,7 +20,15 @@ jobs:
       - name: Pacchetti
         run: |
           cd android && chmod +x gradlew
-          ./gradlew --no-daemon :app:bundleRelease :app:assembleRelease :app:assembleDebug
+          ./gradlew --no-daemon :app:bundleRelease :app:assembleRelease
+          # Solo per la prova: edizione interna finta e vecchia, così si vede se l'app scarica quella nuova
+          python3 - <<'P'
+          import json
+          p="app/src/main/assets/public/js/edizione-en.json"; d=json.load(open(p)); d["giorno"]="2026-12-01"
+          for s in d["segni"]: d["segni"][s]=["OLD EDITION","OLD"]
+          json.dump(d,open(p,"w"))
+          P
+          ./gradlew --no-daemon :app:assembleDebug
       - name: Raccolta
         run: |
           mkdir -p fuori && cp android/app/build/outputs/bundle/release/*.aab fuori/app.aab
