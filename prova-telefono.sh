@@ -29,5 +29,9 @@ adb shell dumpsys alarm | grep -B1 -A6 "it.loroscopop.app" | head -40 > $F/svegl
 adb shell date >> $F/sveglia.txt
 adb shell input keyevent 4; sleep 2; S 8
 adb shell svc wifi disable; adb shell svc data disable; adb shell am force-stop it.loroscopop.app; adb shell am start -W -n it.loroscopop.app/.MainActivity; sleep 7; S 9
-adb logcat -d | grep -E "AndroidRuntime|Capacitor/Console|chromium.*(ERROR|Uncaught)" | tail -40 > $F/registro.txt
+adb logcat -d | grep -E "Capacitor|AndroidRuntime.*(FATAL|Exception)|chromium.*(ERROR|Uncaught)" | tail -80 > $F/registro.txt
+adb shell svc wifi enable; adb shell svc data enable; sleep 12
+adb uninstall it.loroscopop.app; adb install -r /tmp/intera.apk; adb logcat -c
+adb shell am start -W -n it.loroscopop.app/.MainActivity; sleep 12; tocca Leo; sleep 6; S intera
+adb logcat -d | grep -E "Capacitor" | tail -40 > $F/registro-intera.txt
 exit 0

@@ -37,7 +37,7 @@ async function aggiorna(forza) {
   if (inCorso || (!forza && ed?.giorno === oggiIT())) return;
   inCorso = true; const mia = lg;
   try { const d = await scarica(); if (mia !== lg) throw 0; if (!valida(d)) throw 0; fallito = false; if (!ed || d.giorno >= ed.giorno) { ed = d; mem.set("edizione-" + lg, d); } }
-  catch { fallito = true; }
+  catch (e) { fallito = true; console.warn("edition: " + (e?.message || e?.code || JSON.stringify(e))); }
   inCorso = false; disegna(); if (mia !== lg) aggiorna(true);
 }
 

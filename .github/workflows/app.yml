@@ -29,10 +29,15 @@ jobs:
           json.dump(d,open(p,"w"))
           P
           mkdir -p ../fuori && cp app/build/outputs/apk/release/*.apk ../fuori/app-non-firmata.apk
-          ./gradlew --no-daemon :app:assembleRelease
+          sed -i 's/"appId"/"loggingBehavior":"production","appId"/' app/src/main/assets/capacitor.config.json
           BT=$(ls -d $ANDROID_HOME/build-tools/36* | sort -V | tail -1)
           keytool -genkeypair -keystore /tmp/prova.jks -storepass provaprova -alias prova -keyalg RSA -validity 30 -dname CN=prova
-          $BT/zipalign -p -f 4 app/build/outputs/apk/release/*.apk /tmp/prova.apk && $BT/apksigner sign --ks /tmp/prova.jks --ks-pass pass:provaprova /tmp/prova.apk
+          for v in leggera intera; do
+            [ $v = intera ] && P=-Pintero || P=
+            ./gradlew --no-daemon :app:assembleRelease $P
+            $BT/zipalign -p -f 4 app/build/outputs/apk/release/*.apk /tmp/$v.apk && $BT/apksigner sign --ks /tmp/prova.jks --ks-pass pass:provaprova /tmp/$v.apk
+          done
+          cp /tmp/leggera.apk /tmp/prova.apk
       - name: Raccolta
         run: |
           mkdir -p fuori && cp android/app/build/outputs/bundle/release/*.aab fuori/app.aab
