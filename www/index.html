@@ -4,30 +4,31 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://loroscopop.it">
 <link rel="stylesheet" href="css/caratteri.css"><link rel="stylesheet" href="css/app.css"></head>
 <body>
-<section id="benvenuto" hidden><div class="alto"><img src="img/logo.webp" alt="Oroscopop" width="1600" height="542"><h1>Di che segno sei?</h1><p>Lo trovi subito ogni volta che apri l'app. Puoi cambiarlo quando vuoi.</p></div><div class="griglia12" id="scelta-iniziale"></div></section>
+<section id="benvenuto" hidden><div class="alto"><img src="img/logo.webp" alt="Oroscopop" width="1600" height="542"><h1 data-t="scelta"></h1><p data-t="scelta2"></p></div><div class="griglia12" id="scelta-iniziale"></div></section>
 
 <main id="oggi" class="vista"><div id="scheda"></div>
-<div class="corpo"><h2>Tutti i segni</h2><div class="griglia12" id="tutti"></div>
+<div class="corpo"><h2 data-t="tutti"></h2><div class="griglia12" id="tutti"></div>
 <section id="carattere"></section>
-<section class="cielo"><h2>Il cielo di oggi</h2><p>I pianeti a mezzogiorno, ora italiana. È da qui che partono i testi.</p><ul id="pianeti"></ul></section></div></main>
+<section class="cielo"><h2 data-t="cielo"></h2><p data-t="cielo2"></p><ul id="pianeti"></ul></section></div></main>
 
-<main id="affinita" class="vista rosa" hidden><div class="corpo"><h1>Affinità di coppia</h1><p>Un voto in centesimi e la prima lite già prevista. Serietà scientifica: nessuna.</p>
-<div class="due"><label>Il tuo segno<select id="segno-a"></select></label><label>L'altra metà<select id="segno-b"></select></label></div>
+<main id="affinita" class="vista rosa" hidden><div class="corpo"><h1 data-t="aff"></h1><p data-t="aff2"></p>
+<div class="due"><label><span data-t="tuo"></span><select id="segno-a"></select></label><label><span data-t="altra"></span><select id="segno-b"></select></label></div>
 <div class="gara" aria-live="polite"><div class="facce"><div id="lato-a"><img id="foto-a" alt=""></div><div id="lato-b"><img id="foto-b" alt=""></div><div class="voto"><strong id="punti"></strong><small>/100</small></div></div>
-<div class="esito"><h2 id="verdetto"></h2><p id="tipo"></p><div id="barre"></div><p id="porta"></p><p id="lite"></p><p id="consiglio"></p><button class="bottone pieno" id="manda-affinita" type="button">Manda il risultato</button></div></div></div></main>
+<div class="esito"><h2 id="verdetto"></h2><p id="tipo"></p><div id="barre"></div><p id="porta"></p><p id="lite"></p><p id="consiglio"></p><button class="bottone pieno" id="manda-affinita" type="button" data-t="mandaR"></button></div></div></div></main>
 
-<main id="ascendente" class="vista" hidden><div class="corpo"><h1>Il tuo ascendente</h1><p>Il segno dice chi sei, l'ascendente come entri in una stanza.</p>
-<form id="form-asc" novalidate><div class="due"><label>Data di nascita<input type="date" id="nascita-data" min="1900-01-01"></label><label>Ora di nascita<input type="time" id="nascita-ora"></label></div>
-<label>Città di nascita<input id="nascita-citta" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Per esempio Bologna"></label><div id="suggerimenti" hidden></div><p id="errore-asc" role="alert" hidden></p><button class="bottone pieno" type="submit">Calcola l'ascendente</button><p class="piccolo">I dati restano sul telefono: non vengono inviati né salvati.</p></form>
-<div id="esito-asc" aria-live="polite" hidden><img id="asc-foto" alt=""><h2 id="asc-nome"></h2><p id="asc-testo"></p><p id="asc-dati" class="piccolo"></p><p id="asc-confine" class="piccolo"></p><button class="bottone" id="manda-asc" type="button">Manda il risultato</button></div></div></main>
+<main id="ascendente" class="vista" hidden><div class="corpo"><h1 data-t="asc"></h1><p data-t="asc2"></p>
+<form id="form-asc" novalidate><div class="due"><label><span data-t="nData"></span><input type="date" id="nascita-data" min="1900-01-01"></label><label><span data-t="nOra"></span><input type="time" id="nascita-ora"></label></div>
+<label><span data-t="nCitta"></span><input id="nascita-citta" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label><div id="suggerimenti" hidden></div><p id="errore-asc" role="alert" hidden></p><button class="bottone pieno" type="submit" data-t="calcola"></button><p class="piccolo" data-t="privato"></p></form>
+<div id="esito-asc" aria-live="polite" hidden><img id="asc-foto" alt=""><h2 id="asc-nome"></h2><p id="asc-testo"></p><p id="asc-dati" class="piccolo"></p><p id="asc-confine" class="piccolo"></p><button class="bottone" id="manda-asc" type="button" data-t="mandaR"></button></div></div></main>
 
-<main id="altro" class="vista" hidden><div class="corpo"><h1>Impostazioni</h1>
-<label>Il mio segno<select id="mio-segno"></select></label>
-<div class="riga"><div><strong id="t-prom">Promemoria quotidiano</strong><p class="piccolo">Una notifica al giorno, all'ora che scegli.</p></div><button id="promemoria" class="interruttore" type="button" role="switch" aria-checked="false" aria-labelledby="t-prom"></button></div>
-<label id="riga-ora" hidden>Ora del promemoria<input type="time" id="ora-promemoria"></label><p id="nota-prom" role="status" hidden></p>
-<div class="voci"><a href="https://www.instagram.com/oroscopo.pop/" target="_blank" rel="noopener">Seguici su Instagram</a><a href="https://loroscopop.it/" target="_blank" rel="noopener">Il sito loroscopop.it</a><a href="https://loroscopop.it/privacy/" target="_blank" rel="noopener">Privacy</a></div>
-<p class="piccolo">Oroscopop è intrattenimento: non sostituisce il parere di medici, avvocati o consulenti. I testi sono scritti con l'intelligenza artificiale, partendo dalle posizioni reali dei pianeti.</p><p class="piccolo">Elenco delle città: GeoNames, licenza CC BY 4.0. Versione <span id="versione">1.0.0</span></p></div></main>
+<main id="altro" class="vista" hidden><div class="corpo"><h1 data-t="imp"></h1>
+<label><span data-t="mio"></span><select id="mio-segno"></select></label>
+<label class="stacco"><span data-t="lingua"></span><select id="lingua"></select></label>
+<div class="riga"><div><strong id="t-prom" data-t="prom"></strong><p class="piccolo" data-t="prom2"></p></div><button id="promemoria" class="interruttore" type="button" role="switch" aria-checked="false" aria-labelledby="t-prom"></button></div>
+<label id="riga-ora" hidden><span data-t="promOra"></span><input type="time" id="ora-promemoria"></label><p id="nota-prom" role="status" hidden></p>
+<div class="voci"><a href="https://www.instagram.com/oroscopo.pop/" target="_blank" rel="noopener" data-t="insta"></a><a href="https://loroscopop.it/" target="_blank" rel="noopener" data-t="sito"></a><a id="link-privacy" href="https://loroscopop.it/privacy/" target="_blank" rel="noopener" data-t="privacy"></a></div>
+<p class="piccolo" data-t="nota"></p><p class="piccolo"><span data-t="geo"></span> <span id="versione">1.0.0</span></p></div></main>
 
-<nav id="barra" aria-label="Sezioni"><button type="button" data-vista="oggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Oggi</button><button type="button" data-vista="affinita"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 14.800 3.500 8.800A4.600 4.600 0 0 1 12 6.300a4.600 4.600 0 0 1 8.500 2.500C20.500 14.800 12 20 12 20z"/></svg>Affinità</button><button type="button" data-vista="ascendente"><svg viewBox="0 0 24 24"><path d="M2 18h20M6 18a6 6 0 0 1 12 0M12 3v5M9 5.500 12 3l3 2.500"/></svg>Ascendente</button><button type="button" data-vista="altro"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Impostazioni</button></nav>
+<nav id="barra"><button type="button" data-vista="oggi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span data-t="bOggi"></span></button><button type="button" data-vista="affinita"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 14.800 3.500 8.800A4.600 4.600 0 0 1 12 6.300a4.600 4.600 0 0 1 8.500 2.500C20.500 14.800 12 20 12 20z"/></svg><span data-t="bAff"></span></button><button type="button" data-vista="ascendente"><svg viewBox="0 0 24 24"><path d="M2 18h20M6 18a6 6 0 0 1 12 0M12 3v5M9 5.500 12 3l3 2.500"/></svg><span data-t="bAsc"></span></button><button type="button" data-vista="altro"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span data-t="bImp"></span></button></nav>
 <div id="avviso" role="status" hidden></div>
-<script src="js/astro.js"></script><script src="js/segni.js"></script><script src="js/testi.js"></script><script src="js/nativo.js"></script><script src="js/app.js"></script></body></html>
+<script src="js/astro.js"></script><script src="js/segni.js"></script><script src="js/testi.js"></script><script src="js/inglese.js"></script><script src="js/lingua.js"></script><script src="js/nativo.js"></script><script src="js/app.js"></script></body></html>

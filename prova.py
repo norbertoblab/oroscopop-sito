@@ -1,10 +1,10 @@
 import subprocess,time,sys
 from playwright.sync_api import sync_playwright
 srv=subprocess.Popen(["python3","-m","http.server","8123","-d","www"],stderr=subprocess.DEVNULL); time.sleep(1)
-err=[]
+LOC=sys.argv[1] if len(sys.argv)>1 else "it-IT"; err=[]
 with sync_playwright() as p:
     b=p.chromium.launch()
-    c=b.new_context(viewport={"width":360,"height":740},device_scale_factor=2,locale="it-IT",timezone_id="Europe/Rome",has_touch=True)
+    c=b.new_context(viewport={"width":360,"height":740},device_scale_factor=2,locale=LOC,timezone_id="Europe/Rome",has_touch=True)
     g=c.new_page(); g.on("pageerror",lambda e:err.append(str(e))); g.on("console",lambda m:m.type=="error" and err.append(m.text))
     g.route("https://loroscopop.it/**",lambda r:r.abort())
     g.goto("http://localhost:8123"); g.wait_for_timeout(700); g.screenshot(path="/tmp/a1.png")

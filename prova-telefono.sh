@@ -10,21 +10,24 @@ sleep 12; S 1
 tocca() { adb shell uiautomator dump /sdcard/u.xml >/dev/null 2>&1; adb pull -q /sdcard/u.xml u.xml >/dev/null 2>&1
   P=$(python3 - "$1" <<'P'
 import re,sys
-t=open("u.xml",encoding="utf-8").read()
+t=open("u.xml",encoding="utf-8").read(); r=''
 for m in re.finditer(r'<node [^>]*>',t):
     n=m[0]; x=re.search(r'text="([^"]*)"',n)[1].strip(); d=re.search(r'content-desc="([^"]*)"',n)[1].strip()
     if sys.argv[1] in (x,d):
-        a=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n)[1]))); print((a[0]+a[2])//2,(a[1]+a[3])//2); break
+        a=list(map(int,re.findall(r'\d+',re.search(r'bounds="([^"]*)"',n)[1]))); r=f'{(a[0]+a[2])//2} {(a[1]+a[3])//2}'
+print(r)
 P
 ); echo "tocco $1: $P" >> $F/avvio.txt; [ -n "$P" ] && adb shell input tap $P; sleep 3; }
-tocca Leone; sleep 5; S 2
-tocca Affinità; S 3
-tocca Ascendente; S 4
-tocca Impostazioni; S 5
-tocca "Promemoria quotidiano"; S 6
-tocca Allow; S 7
-adb shell dumpsys alarm | grep -A3 "it.loroscopop.app" | head -20 > $F/sveglia.txt
+tocca Leo; sleep 5; S 2
+tocca Match; S 3
+tocca Rising; S 4
+tocca Settings; S 5
+tocca "Daily reminder"; S 6
+tocca Allow; sleep 2; S 7
+adb shell dumpsys alarm | grep -B1 -A6 "it.loroscopop.app" | head -40 > $F/sveglia.txt
+adb shell date >> $F/sveglia.txt
 adb shell input keyevent 4; sleep 2; S 8
-adb shell svc wifi disable; adb shell svc data disable; adb shell am force-stop it.loroscopop.app; adb shell am start -W -n it.loroscopop.app/.MainActivity; sleep 6; S 9
+adb shell cmd locale set-app-locales it.loroscopop.app --locales it-IT; sleep 1
+adb shell svc wifi disable; adb shell svc data disable; adb shell am force-stop it.loroscopop.app; adb shell am start -W -n it.loroscopop.app/.MainActivity; sleep 7; S 9
 adb logcat -d | grep -E "AndroidRuntime|Capacitor/Console|chromium.*(ERROR|Uncaught)" | tail -40 > $F/registro.txt
 exit 0
