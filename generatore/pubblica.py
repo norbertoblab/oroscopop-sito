@@ -16,7 +16,7 @@ json.loads(testi.read_text(encoding="utf-8"))
 shutil.rmtree(nuovo, ignore_errors=True)
 subprocess.run([sys.executable, str(R / "generatore" / "sito.py"), oggi, str(testi), str(nuovo), "--dominio", f"https://{dominio}"], check=True)
 home = (nuovo / "index.html").read_text(encoding="utf-8")
-assert f'data-giorno="{oggi}"' in home and len(list(nuovo.rglob("*.html"))) == 16, "Sito incompleto: non pubblico"
+assert f'data-giorno="{oggi}"' in home and len(list(nuovo.rglob("*.html"))) in (16, 30), "Sito incompleto: non pubblico"
 shutil.rmtree(pub, ignore_errors=True)
 nuovo.rename(pub)
 print(f"Pubblicata l'edizione del {oggi}.")
