@@ -62,3 +62,9 @@ dialog{border:0;border-radius:14px;padding:0;max-width:720px;width:calc(100% - 2
 .profilo ol{list-style:none;margin:22px 0 0;padding:0}.profilo li a{display:flex;align-items:center;gap:14px;min-height:52px;padding:4px 0;border-top:1px solid #2B1A1444;text-decoration:none}.profilo li a:hover span{text-decoration:underline}.profilo li img{width:46px}.profilo li strong{margin-left:auto}
 @media(min-width:900px){.profilo .griglia{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){nav{gap:0 12px}nav a{font-size:14px}}
+
+#altra-lingua{background:var(--ink);color:var(--crema);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding:10px max(5vw,18px);text-align:center}
+#altra-lingua a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:4px}#altra-lingua button{background:none;border:0;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+#altra-lingua :focus-visible{outline-color:#fff}
+nav .lingua{border:2px solid currentColor;border-radius:999px;padding:0 14px;min-height:38px;align-self:center}
+@media(max-width:599px){header{position:relative}nav .lingua{position:absolute;top:26px;right:max(5vw,18px)}#altra-lingua{font-size:15px;gap:0 12px;padding-block:4px}}
